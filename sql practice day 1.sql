@@ -603,6 +603,258 @@ select * from orders;
  on u.id = o.user_id
  group by u.name;
  
+ -- show user name and product ordered
+  
+  select u.name , o.product 
+  from user9 u 
+  join orders o 
+  on u.id = o.user_id ;
+  
+  -- show user name and order amount 
+  
+  select u.name , count(o.amount)
+  from user9 u 
+  join orders o 
+  on u.id = o.user_id 
+  group by u.name ;
+ 
+  select * from orders;
+ -- find users who placed orders after 2026-02-01
+ 
+select u.name , o.order_date 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+where o.order_date > '2026-02-01';
+
+select * from user9;
+-- Find products ordered by users from Delhi
+select u.name , o.product
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+where u.city = 'delhi' ;
+
+-- find total amount spent by each user 
+
+select u.name , sum(o.amount) as total_spend 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name ;
+
+
+-- Left join 
+
+-- show all users and their orders 
+
+select u.name , o.product
+from user9 u 
+left join orders o 
+on u.id = o.user_id;
+
+
+-- find users who did not place any orders 
+
+select u.name 
+from user9 u 
+left join orders o 
+on u.id = o.user_id 
+where o.id is null;
+
+-- count orders for each user 
+
+select u.name , count(o.product)
+from user9 u 
+left join orders o 
+on u.id = o.user_id 
+group by u.name ;
+
+
+-- show users and their last order date 
+select * from orders;
+select u.name , max(o.order_date) as last_orderDate
+from user9 u 
+left join orders o 
+on u.id = o.user_id 
+group by u.name ;
+
+-- show users and total amount spent (including users with no order )
+select u.name , sum(o.amount) as total_amount_spent 
+from user9 u 
+left join orders o 
+on u.id = o.user_id 
+group by u.name ;
+
+
+--- Right join 
+
+-- show all orders and the user who placed them 
+
+select  o.product ,u.name 
+from user9 u 
+right join orders o 
+on u.id = o.user_id;
+
+-- find order details for laptop purchases 
+
+select u.name , o.product ,o.amount 
+from user9 u 
+right join orders o 
+on u.id = o.user_id 
+where o.product = 'laptop';
+
+-- find users who ordered more than one product 
+
+select u.name , count(o.product) as total_product 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name 
+having count(o.product) > 1;
+
+-- find customers who never ordered any thing 
+
+select u.name 
+from user9 u 
+left join orders o 
+on u.id = o.user_id 
+where o.user_id is null;
+
+
+-- find user who spent most money 
+
+select u.name , sum(o.amount) as total_spent 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name
+order by total_spent desc 
+limit 1;
+
+-- find users who ordered more than one products 
+
+select u.name 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name
+having count(distinct o.product) >1 ;
+
+-- find users who ordered laptop 
+
+select u.name 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+where o.product ='laptop';
+
+-- find users who never ordered any thing 
+
+select u.name 
+from user9 u 
+left join orders o 
+on u.id = o.user_id 
+where o.id is null;
+
+-- find the total revenue generated 
+
+select sum(amount) as total_revenue  from orders ;
+
+-- find total orderplaced by each user 
+
+select u.name , count(o.product) as total_order 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name ;
+
+-- find users who placed order after 2026 
+
+select * from orders ;
+
+SELECT u.name, max(o.order_date) AS first_order
+FROM user9 u
+JOIN orders o
+ON u.id = o.user_id
+GROUP BY u.name
+HAVING max(o.order_date) > '2026-01-01';
+
+-- find users whose order amount is above average 
+
+select u.name ,o.amount
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+where o.amount > (select avg(amount) from orders);
+
+-- find product withh highest sales 
+
+select product , sum(amount) as total_sales
+from orders 
+group by product
+order by total_sales desc 
+limit 1 ;
+-- find latest order of each user 
+select u.name , max(o.order_date) 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name ;
+
+-- find first order of each user 
+
+select u.name , min(o.order_date)
+from user9 u 
+left join orders o 
+on u.id = o.user_id
+group by u.name;
+
+-- find users who placed order on march 
+select * from orders;
+select distinct u.name 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+where month(o.order_date) = 3;
+
+-- find total money spent per city 
+
+select u.city , sum(o.amount) as total_spent 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.city ;
+
+
+-- find users who ordered the same product multiple times 
+
+select u.name , count(o.product) 
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name 
+having count(o.product) > 1;
+
+-- find the second highest order amount 
+
+select distinct amount from orders 
+order by amount desc 
+limit 1 offset 1 ;
+
+-- find user whose total spending is avobe average spending 
+
+select u.name , sum(o.amount) as total_spend
+from user9 u 
+join orders o 
+on u.id = o.user_id 
+group by u.name
+having sum(o.amount) > (select avg(amount) from orders);
+
+
+
+
+ 
  
  
  
