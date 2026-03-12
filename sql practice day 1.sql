@@ -216,6 +216,398 @@ select
     group by year(date_of_birth)
     having count(*) >1;
     
+    
+    select * from user2;
+    
+    -- aggregate funstions 
+    
+    -- count()
+    
+    select count(*) from user2;
+    
+    select count(*) from user2
+    where gender="female";
+    
+    select gender,count(*)
+    from user2
+    group by gender;
+    
+    -- min() and max()
+    
+    select gender, min(salary) as minimum_salary,
+    max(salary) as maximum_salary
+    from user2
+    group by gender;
+    
+    -- sum()
+    
+    select sum(salary) as Total_salary
+    from user2 ;
+    
+    select gender , sum(salary) as Total_salary
+    from user2 
+    group by gender;
+    
+    
+    --- avg()
+    
+    select avg(salary) as average_salary
+    from user2;
+    
+    
+    select gender, avg(salary) as average_salary
+    from user2
+    group by gender;
+    
+    
+    
+    ---- String functions 
+    
+    --- length()
+    
+    select name, length(name)
+    from user2;
+    
+    --- lower(), upper()
+    
+    select name, lower(name) as lowercase_name, upper(name) as uppercase_name
+    from user2;
+    
+    -- concat
+    
+    select concat(name,'<',email,'>') as user_concat from user2;
+    
+    -- Date functions 
+    
+    -- now()
+    
+    select now();
+    
+    
+    --- year(), month(), day()
+    
+    select name , year(date_of_birth) as birth_year 
+    from user2;
+    
+    select year(date_of_birth) as birth_year, name
+     from user2
+     group by year(date_of_birth),name
+     order by birth_year desc;
+     
+     -- find the birth year of all users 
+     
+     select name, year(date_of_birth) as birth_year
+     from user2
+     order by birth_year;
+     
+     -- find user born in specific year
+     
+      select * from 
+      user2
+      where year(date_of_birth)=1999;
+      
+      -- find user born in month july
+      
+      select * from user2 
+      where month(date_of_birth) = 7;
+      
+      -- find user born in 18th day of any month
+      
+      select * from user2 
+      where day(date_of_birth) = 18;
+      
+      -- find users older than 26
+      
+      select name,
+      timestampdiff(year,date_of_birth,curdate()) as age
+      from user2 
+      where timestampdiff(year,date_of_birth,curdate())>=26
+      order by age desc;
+      
+      -- find users whose birth month is this month
+      
+      select * from user2 
+      where month(date_of_birth)=month(curdate());
+    
+    
+    -- find users whose date of birth is today 
+    
+    select * from user2 
+    where day(date_of_birth)= day(curdate());
+    
+    -- count users born in each year
+    
+    select Year(date_of_birth) as birth_year,
+    count(*) as total_user
+    from user2
+    group by year(date_of_birth)
+    order by birth_year desc;
+    
+    -- find the youngest user 
+    
+    select * from user2 
+    order by date_of_birth desc
+    limit 1;
+    
+    -- find the oldest user 
+    
+    select * from user2 
+    order by date_of_birth
+    limit 1 ;
+    
+    -- find the 2nd youngest user 
+    
+    select * from user2 
+    order by date_of_birth desc
+    limit 1 offset 1;
+    
+    -- count users born in each month 
+    
+    select month(date_of_birth) as birth_month
+    , count(*) as total_users 
+    from user2
+    group by month(date_of_birth)
+    order by birth_month desc;
+    
+    -- find users created this year 
+    
+    select * from user2 
+    where year(created_at) = year(curdate());
+    
+    -- find average salary by gender 
+    
+    select gender , avg(salary) as average_salary 
+    from user2 
+    group by gender ;
+    
+    -- find user whose date of birth is in next 7 days 
+    
+    select * from user2 
+    where dayofyear(date_of_birth)
+    between dayofyear(curdate())
+    and dayofyear(curdate()) + 7 ;
+    
+    
+    -- find users whose date of birth is today
+    
+    select name, date_of_birth 
+    from user2 
+    where month(date_of_birth)= month(curdate())
+    and day(date_of_birth) = day(curdate());
+    
+    
+    -- find user whose date of birth in next 7 days 
+    
+    select name, date_of_birth 
+    from user2 
+    where dayofyear(date_of_birth)
+    between dayofyear(curdate())
+    and dayofyear(curdate())+ 34;
+    
+    
+    -- find age of each user 
+    
+    select name ,
+    timestampdiff(year,date_of_birth,curdate()) as age
+    from user2
+    order by age;
+    
+    
+    -- find users whose age is greater than 25
+    
+    select * from user2
+    where timestampdiff(year,date_of_birth,curdate()) >= 20;
+    
+    -- find youngest user 
+    
+    select * from user2 
+    order by date_of_birth desc
+    limit 1;
+    
+    -- find the second youngest user 
+    select * from user2 
+    order by date_of_birth desc 
+    limit 1 offset 1;
+    
+    -- find the user created this month 
+    
+    select * from user2 
+    where year(created_at)= year(curdate())
+    and month(created_at)= month(curdate());
+    
+    -- find users  created each year
+    
+    select year(created_at) as creation_year,
+    count(*) as total_users
+    from user2 
+    group by creation_year;
+    
+    -- conditional functions
+    
+    -- if()
+    
+    select name , gender , if(gender='female','yes','no') as is_female
+    
+    from user2;
+    
+    
+    --- foreign key 
+  
+  
+  drop table addresses;
+  
+  desc addresses;
+  
+  
+  
+  create table user9(
+  id int primary key,
+  name varchar(50) ,
+  email varchar(50),
+  city varchar(50)
+  );
+  
+  desc user9;
+  
+  create table orders(
+  id int primary key,
+  user_id int,
+  product varchar(50),
+  amount decimal(10,2),
+  order_date date,
+  constraint fk_user foreign key(user_id) references user9(id)
+  on delete cascade
+  );
+  
+  desc orders;
+  
+  INSERT INTO user9 VALUES
+(1,'Rahul','rahul@gmail.com','Delhi'),
+(2,'Amit','amit@gmail.com','Mumbai'),
+(3,'Priya','priya@gmail.com','Bangalore'),
+(4,'Neha','neha@gmail.com','Hyderabad'),
+(5,'Karan','karan@gmail.com','Chennai');
+
+select * from user9;
+
+INSERT INTO orders VALUES
+(101,1,'Laptop',70000,'2026-01-10'),
+(102,1,'Mouse',800,'2026-02-15'),
+(103,2,'Phone',30000,'2026-02-20'),
+(104,3,'Keyboard',1500,'2026-03-01'),
+(105,3,'Monitor',12000,'2026-03-05');
+
+select * from orders;
+
+
+--- join questions 
+
+ -- Get all the users and their orders 
+ 
+ select u.name , o.product 
+ from user9 u
+ join orders o
+ on u.id = o.user_id;
+ 
+ -- show user name and order amount 
+ select u.name , o.amount
+ from user9 u 
+ join orders o
+ on u.id=o.user_id;
+ 
+ -- show all the users even if they don't have any order
+ 
+ select u.name, o.product 
+ from user9 u 
+ left join orders o 
+ on u.id=o.user_id;
+ 
+ -- find users who have placed ordes 
+ 
+ select u.name , o.product 
+ from user9 u
+  join orders o
+ on u.id=o.user_id;
+ 
+ -- find users who have not placed orders 
+ 
+ select u.name
+ from user9 u
+ left join orders o
+ on u.id=o.user_id
+ where o.id is null;
+ 
+ 
+ -- count orders per user 
+ 
+ select u.name , count(o.id) as total_orders
+ from user9 u 
+ left join orders o 
+ on u.id= o.user_id
+ group by u.name;
+ 
+ -- find total amount spent by each user 
+ 
+ select u.name , sum(o.amount) as total_spent
+ from user9 u 
+ left join orders o 
+ on u.id=o.user_id
+ group by u.name;
+ 
+ -- find users who spent more than 20000
+ 
+ select u.name , sum(o.amount) as total_spent
+ from  user9 u  
+ join orders o 
+ on u.id = o.user_id 
+ group by u.name 
+ having sum(o.amount) > 20000;
+ -- find highest order amount 
+ select u.name, max(o.amount) as Highest_spent
+ from user9 u 
+ join orders o 
+ on u.id = o.user_id 
+ group by u.name
+ limit 1;
+ 
+ select u.name , o.amount 
+ from user9 u
+ join orders o 
+ on u.id = o.user_id 
+ order by o.amount desc 
+ limit 1 ;
+ 
+ 
+ -- find users who ordered laptop 
+ 
+ select u.name 
+ from user9 u 
+ join orders o 
+ on u.id = o.user_id
+ where o.product ='laptop';
+ 
+ -- find users with more than 1 order 
+ 
+ select u.name , count(o.id) 
+ from user9 u 
+ join orders o
+ on u.id = o.user_id
+ group by u.name
+ having count(o.id)>1;
+ 
+ -- find the latest order of each user 
+ 
+ select u.name , max(o.order_date) as latest_order
+ from user9 u
+ join orders o 
+ on u.id = o.user_id
+ group by u.name;
+ 
+ 
+ 
+ 
+
+
   
   
   
